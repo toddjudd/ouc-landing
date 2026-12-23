@@ -1,4 +1,4 @@
-# Contact form backend
+# Contact form backend (and PostHog proxy)
 
 The "Want to work with us?" form on ouconstruct.com posts to `https://ouconstruct.com/api/contact`. A Cloudflare
 Worker (this folder) answers that path before the request reaches the site on TRENT. The Worker:
@@ -13,6 +13,12 @@ Worker (this folder) answers that path before the request reaches the site on TR
 
 **Free plan limit:** Email Sending on Workers Free sends only to *verified* destination addresses. The recipient
 is verified once (Cloudflare emails it a link). Changing the recipient means verifying the new address first.
+
+## PostHog proxy
+
+The same Worker answers `ouconstruct.com/ingest/*` and passes it to PostHog US (`us.i.posthog.com`, static files from
+`us-assets.i.posthog.com`, cached at the edge). The snippet in `public/index.html` uses `api_host: '/ingest'`. This is
+PostHog's recommended reverse proxy: ad blockers block posthog.com but not the site's own domain.
 
 ## Set up / deploy
 
