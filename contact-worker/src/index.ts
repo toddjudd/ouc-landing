@@ -1,5 +1,8 @@
 /**
- * ouconstruct.com contact form backend (Cloudflare Worker).
+ * ouconstruct.com edge Worker: the contact form backend, plus the PostHog analytics proxy.
+ *
+ * PostHog: https://ouconstruct.com/ingest/* is passed to PostHog US (us.i.posthog.com, static files from
+ * us-assets.i.posthog.com). PostHog recommends this first-party path: ad blockers drop requests to posthog.com.
  *
  * Route: POST https://ouconstruct.com/api/contact (same origin as the site, so no CORS).
  * Checks the Turnstile token, then emails the message to CONTACT_TO through Cloudflare Email Sending
@@ -75,8 +78,39 @@ async function verifyTurnstile(
   return out.success === true;
 }
 
+const POSTHOG_API_HOST = 'us.i.posthog.com';
+const POSTHOG_ASSET_HOST = 'us-assets.i.posthog.com';
+
+async function posthogProxy(request: Request, ctx: ExecutionContext): Promise<Response> {
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/^\/ingest/, '') + url.search;
+
+  if (url.pathname.startsWith('/ingest/static/')) {
+    const cache = caches.default;
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    const res = await fetch(`https://${POSTHOG_ASSET_HOST}${path}`);
+    if (res.ok) ctx.waitUntil(cache.put(request, res.clone()));
+    return res;
+  }
+
+  const headers = new Headers(request.headers);
+  headers.delete('cookie');
+  headers.set('host', POSTHOG_API_HOST);
+  const ip = request.headers.get('cf-connecting-ip');
+  if (ip) headers.set('x-forwarded-for', ip); // keeps PostHog's visitor location right
+  return fetch(`https://${POSTHOG_API_HOST}${path}`, {
+    method: request.method,
+    headers,
+    body: request.method === 'GET' || request.method === 'HEAD' ? null : request.body,
+  });
+}
+
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    if (new URL(request.url).pathname.startsWith('/ingest/')) {
+      return posthogProxy(request, ctx);
+    }
     if (request.method !== 'POST') {
       return json(405, { error: 'Method not allowed' });
     }

@@ -2,54 +2,94 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Your local General Contractor." />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
+    <title>Over &amp; Under Construction | Utah General Contractor, Utility &amp; Fiber Optic Construction</title>
+    <meta
+      name="description"
+      content="Over &amp; Under Construction LLC is a family-owned, Utah-licensed general contractor. Utility, fiber optic, aerial (boom truck) and underground construction: trenching, boring and excavation." />
+    <link rel="canonical" href="https://ouconstruct.com/" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#1d3310" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logogreennopole.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>Over & Under Construction</title>
-    <script
-      src="https://unpkg.com/react/umd/react.production.min.js"
-      crossorigin></script>
+    <!-- Link previews (Facebook, Messages, LinkedIn, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Over &amp; Under Construction" />
+    <meta property="og:title" content="Over &amp; Under Construction | Utah General Contractor" />
+    <meta
+      property="og:description"
+      content="Family-owned, Utah-licensed general contractor: utility, fiber optic, aerial and underground construction." />
+    <meta property="og:url" content="https://ouconstruct.com/" />
+    <meta property="og:image" content="https://ouconstruct.com/green-cable-road.jpg" />
+    <meta property="og:image:alt" content="Over &amp; Under Construction utility work" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <script
-      src="https://unpkg.com/react-dom/umd/react-dom.production.min.js"
-      crossorigin></script>
+    <!-- Structured data for Google (business type, services, area) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "GeneralContractor",
+        "@id": "https://ouconstruct.com/#business",
+        "name": "Over & Under Construction LLC",
+        "alternateName": "OUC",
+        "url": "https://ouconstruct.com/",
+        "logo": "https://ouconstruct.com/logogreennopole.png",
+        "image": "https://ouconstruct.com/green-cable-road.jpg",
+        "description": "Family-owned, Utah-licensed general contractor specializing in utility, fiber optic, aerial and underground construction.",
+        "email": "office@ouconstruct.com",
+        "founder": { "@type": "Person", "name": "Dave Judd" },
+        "areaServed": { "@type": "State", "name": "Utah" },
+        "knowsAbout": [
+          "Utility construction",
+          "Fiber optic construction, repair and testing",
+          "Telecommunications infrastructure",
+          "Aerial construction with a boom truck",
+          "Utility pole work",
+          "Tree trimming and removal",
+          "Underground construction",
+          "Trenching and excavation",
+          "Trenchless boring"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Utility Construction" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fiber Optic Systems" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aerial Construction" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Underground Construction" } }
+          ]
+        }
+      }
+    </script>
 
-    <script
-      src="https://unpkg.com/react-bootstrap@next/dist/react-bootstrap.min.js"
-      crossorigin></script>
-
+    <!-- PostHog analytics (project 434825). Sent through /ingest on our own domain (Cloudflare Worker in
+         contact-worker/), PostHog's recommended setup so ad blockers don't drop visits. The key is public by design. -->
     <script>
-      var Alert = ReactBootstrap.Alert;
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      if (/^(www\.)?ouconstruct\.com$/.test(location.hostname)) {
+        posthog.init('phc_zevHJtTGnf496UcAjgSbZw5U2MJY8XVLwWGkNyQzMkij', {
+          api_host: '/ingest',
+          ui_host: 'https://us.posthog.com',
+          defaults: '2025-05-24',
+          person_profiles: 'identified_only',
+        });
+      }
     </script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      <h1>Over &amp; Under Construction LLC</h1>
+      <p>
+        Your local general contractor. Family owned and operated, Utah State licensed and fully insured.
+        Utility construction, fiber optic systems (design, construction, repair, testing), aerial construction
+        with a boom truck, and underground construction: trenching, excavation and trenchless boring.
+      </p>
+      <p>Contact us: <a href="mailto:office@ouconstruct.com">office@ouconstruct.com</a></p>
+    </noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>

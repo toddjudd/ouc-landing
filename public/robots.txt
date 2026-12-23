@@ -1,5 +1,4 @@
-# https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
-cia
-haters
+Allow: /
+
+Sitemap: https://ouconstruct.com/sitemap.xml

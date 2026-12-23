@@ -1,4 +1,4 @@
-# Contact form backend for ouconstruct.com. Deploy by hand: `npm run deploy` (needs CLOUDFLARE_API_TOKEN).
+# Contact form backend + PostHog proxy for ouconstruct.com. Deploy by hand: `npm run deploy` (needs CLOUDFLARE_API_TOKEN).
 # The Turnstile secret is a Worker secret, not in this file: `npx wrangler secret put TURNSTILE_SECRET`.
 name = "ouc-contact"
 main = "src/index.ts"
@@ -10,6 +10,9 @@ workers_dev = false
 routes = [
   { pattern = "ouconstruct.com/api/contact", zone_name = "ouconstruct.com" },
   { pattern = "www.ouconstruct.com/api/contact", zone_name = "ouconstruct.com" },
+  # PostHog analytics proxy (see src/index.ts)
+  { pattern = "ouconstruct.com/ingest/*", zone_name = "ouconstruct.com" },
+  { pattern = "www.ouconstruct.com/ingest/*", zone_name = "ouconstruct.com" },
 ]
 
 [vars]

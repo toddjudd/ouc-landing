@@ -30,7 +30,7 @@ export const Landing = () => {
         },
         {
           icon: 'fa-phone',
-          text: 'Telecomunications',
+          text: 'Telecommunications',
         },
       ],
     },
@@ -50,9 +50,9 @@ export const Landing = () => {
       ],
     },
     {
-      title: 'Arial Construction',
+      title: 'Aerial Construction',
       paragraphs: [
-        'With a One man Boom truck lift of 42 vertical feet and 27 foot lateral reach we can get to hard to reach places.',
+        'With a one-man boom truck lift of 42 vertical feet and 27 foot lateral reach, we can get to hard-to-reach places.',
       ],
       icon: 'fa-globe ',
       bulletPoints: [
@@ -66,14 +66,14 @@ export const Landing = () => {
         },
         {
           icon: 'fa-up-long',
-          text: 'Hard to reach Heights',
+          text: 'Hard-to-reach Heights',
         },
       ],
     },
     {
-      title: 'Underground construction',
+      title: 'Underground Construction',
       paragraphs: [
-        'With an excavator, skidsteer, and plenty of shovels, we can dig, drill, or trench most any hole and move quite a bit a dirt.',
+        'With an excavator, skidsteer, and plenty of shovels, we can dig, drill, or trench most any hole and move quite a bit of dirt.',
       ],
       icon: 'fa-globe ',
       bulletPoints: [
@@ -106,7 +106,7 @@ export const Landing = () => {
             <div className='items-center flex flex-wrap'>
               <div className='w-full lg:w-9/12 px-4 ml-auto mr-auto text-center'>
                 <div className='pr-12'>
-                  <img src={heroLogo} alt='Over & Under' />
+                  <img src={heroLogo} alt='Over & Under Construction logo' />
                   <h1 className='text-white font-semibold text-5xl'>
                     Your local General Contractor.
                   </h1>
@@ -201,17 +201,17 @@ export const Landing = () => {
                   Get to know Dave
                 </h3>
                 <p className='text-lg font-light leading-relaxed mt-4 mb-4 text-blueGray-600'>
-                  As the sole owner and opperater of Over &amp; Under
-                  construction LLC. Dave has turned his passion for building and
-                  creating in to a buisness that has been able to serverice many
-                  home owners, individuals, and local buisnesses
+                  As the sole owner and operator of Over &amp; Under
+                  Construction LLC, Dave has turned his passion for building and
+                  creating into a business that has served many homeowners,
+                  individuals, and local businesses.
                 </p>
                 <p className='text-lg font-light leading-relaxed mt-0 mb-4 text-blueGray-600'>
-                  With his 30+ years experience in telecomunications, general
-                  construction, and other specialties Dave brings a unique and
-                  well rounded view to each project. Dave can see the bigger
-                  picture ensuring that his work is not only excelent, but fits
-                  within the space around it.
+                  With his 30+ years of experience in telecommunications,
+                  general construction, and other specialties Dave brings a
+                  unique and well rounded view to each project. Dave can see the
+                  bigger picture ensuring that his work is not only excellent,
+                  but fits within the space around it.
                 </p>
                 <Link
                   activeClass='font-bold text-blueGray-700 mt-8 active'
@@ -227,7 +227,7 @@ export const Landing = () => {
               <div className='w-full md:w-5/12 px-4 mr-auto ml-auto'>
                 <div className='relative flex flex-col min-w-0 break-words w-full mb-6 shadow-lg rounded-lg bg-ashBlue-500'>
                   <img
-                    alt='...'
+                    alt='Dave Judd with his family'
                     src={juddFamilyImg}
                     className='w-full align-middle rounded-t-lg'
                   />
@@ -245,7 +245,7 @@ export const Landing = () => {
                       The Judd Family
                     </h4>
                     <p className='text-md font-light mt-2 text-white'>
-                      Dave is the father of 5 kids and 3 grandaughters. Dave
+                      Dave is the father of 5 kids and 3 granddaughters. Dave
                       loves spending time with his family and building lasting
                       relations.
                     </p>
@@ -349,8 +349,8 @@ export const Landing = () => {
                 </h2>
                 <p className='text-lg leading-relaxed mt-4 mb-4 text-blueGray-400'>
                   We&apos;re here to empower you to get the job done. So
-                  let&apos;s work toghether to make your make your dreams a
-                  reality. Contact us below to get started.
+                  let&apos;s work together to make your dreams a reality.
+                  Contact us below to get started.
                 </p>
               </div>
             </div>

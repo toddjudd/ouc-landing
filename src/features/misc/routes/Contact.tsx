@@ -59,7 +59,10 @@ export const ContactForm = () => {
       }
       resetForm();
       setStatus({ kind: 'sent' });
+      // Analytics: a conversion event (no form contents are sent).
+      window.posthog?.capture('contact_form_sent');
     } catch (error) {
+      window.posthog?.capture('contact_form_failed');
       // Keep what they typed so they can try again.
       setStatus({
         kind: 'error',
