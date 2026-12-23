@@ -1,43 +1,79 @@
 import { Formik, Field, Form, FormikHelpers, FormikProps } from 'formik';
+import { useState } from 'react';
 import * as Yup from 'yup';
 
-import { axios } from '@/lib/axios';
+import { Turnstile } from '@/components/Turnstile';
+import { CONTACT_API_URL, CONTACT_EMAIL, TURNSTILE_SITE_KEY } from '@/config';
 
 interface Values {
   fullName: string;
   email: string;
   phoneNumber: string;
   message: string;
+  website: string;
 }
+
+type Status =
+  | { kind: 'idle' }
+  | { kind: 'sent' }
+  | { kind: 'error'; message: string };
 
 const ContactSchema = Yup.object().shape({
   fullName: Yup.string()
     .min(2, 'Name must be between 2 and 50 characters')
+    .max(100, 'Name is too long')
     .required('Required'),
-  email: Yup.string().email('Invalid email').required('Required'),
-  phoneNumber: Yup.string(),
-  message: Yup.string().required('Required'),
+  email: Yup.string().email('Invalid email').max(254).required('Required'),
+  phoneNumber: Yup.string().max(40, 'Phone number is too long'),
+  message: Yup.string()
+    .max(5000, 'Message is too long (5000 characters max)')
+    .required('Required'),
 });
 
-const handleSubmit = async (
-  values: Values,
-  { resetForm }: FormikHelpers<Values>
-) => {
-  try {
-    await axios.post(
-      'https://ouc-functions.azurewebsites.net/api/sendMail',
-      values
-    );
-    resetForm();
-    //toast success
-  } catch (error) {
-    console.log(error);
-    resetForm();
-    //toast failuer
-  }
-};
-
 export const ContactForm = () => {
+  const [status, setStatus] = useState<Status>({ kind: 'idle' });
+  const [token, setToken] = useState('');
+  const [resetKey, setResetKey] = useState(0);
+
+  const handleSubmit = async (
+    values: Values,
+    { resetForm }: FormikHelpers<Values>
+  ) => {
+    if (!token) {
+      setStatus({
+        kind: 'error',
+        message: 'Please wait for the verification check below to finish.',
+      });
+      return;
+    }
+    setStatus({ kind: 'idle' });
+    try {
+      const res = await fetch(CONTACT_API_URL, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...values, turnstileToken: token }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'Your message could not be sent.');
+      }
+      resetForm();
+      setStatus({ kind: 'sent' });
+    } catch (error) {
+      // Keep what they typed so they can try again.
+      setStatus({
+        kind: 'error',
+        message:
+          error instanceof Error && error.message !== 'Failed to fetch'
+            ? error.message
+            : 'Your message could not be sent.',
+      });
+    } finally {
+      // A Turnstile token works only once.
+      setResetKey((k) => k + 1);
+    }
+  };
+
   return (
     <div className='relative flex flex-col min-w-0 break-words w-full mb-6 shadow-lg rounded-lg bg-blueGray-200'>
       <Formik
@@ -46,6 +82,7 @@ export const ContactForm = () => {
           email: '',
           phoneNumber: '',
           message: '',
+          website: '',
         }}
         validationSchema={ContactSchema}
         onSubmit={handleSubmit}>
@@ -155,6 +192,43 @@ export const ContactForm = () => {
                 </p>
               )}
             </div>
+            {/* Honeypot: hidden from people, filled in by bots. */}
+            <div
+              aria-hidden='true'
+              style={{ position: 'absolute', left: '-10000px', top: 'auto' }}>
+              <label htmlFor='website'>Website</label>
+              <Field
+                id='website'
+                name='website'
+                type='text'
+                tabIndex={-1}
+                autoComplete='off'
+              />
+            </div>
+
+            <Turnstile
+              siteKey={TURNSTILE_SITE_KEY}
+              onToken={setToken}
+              resetKey={resetKey}
+            />
+
+            <div aria-live='polite'>
+              {status.kind === 'sent' && (
+                <p className='mt-4 p-3 rounded bg-emerald-100 text-emerald-800 text-sm font-semibold text-center'>
+                  Thanks! Your message was sent. We will get back to you soon.
+                </p>
+              )}
+              {status.kind === 'error' && (
+                <p className='mt-4 p-3 rounded bg-red-100 text-red-800 text-sm font-semibold text-center'>
+                  {status.message} You can also email us at{' '}
+                  <a className='underline' href={`mailto:${CONTACT_EMAIL}`}>
+                    {CONTACT_EMAIL}
+                  </a>
+                  .
+                </p>
+              )}
+            </div>
+
             <div className='text-center mt-6'>
               <button
                 className={
