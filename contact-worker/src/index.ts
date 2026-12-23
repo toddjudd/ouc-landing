@@ -78,6 +78,9 @@ async function verifyTurnstile(
   return out.success === true;
 }
 
+/** IndexNow key (Bing and others): proves we own the site when submitting URLs. Public by design. */
+const INDEXNOW_KEY = '448286fc47d7c0240146241303e0b4a1';
+
 const POSTHOG_API_HOST = 'us.i.posthog.com';
 const POSTHOG_ASSET_HOST = 'us-assets.i.posthog.com';
 
@@ -108,7 +111,18 @@ async function posthogProxy(request: Request, ctx: ExecutionContext): Promise<Re
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    if (new URL(request.url).pathname.startsWith('/ingest/')) {
+    const reqUrl = new URL(request.url);
+    // One canonical host for search engines: www.ouconstruct.com/* -> https://ouconstruct.com/* (308 keeps POSTs).
+    if (reqUrl.hostname === 'www.ouconstruct.com') {
+      reqUrl.hostname = 'ouconstruct.com';
+      reqUrl.protocol = 'https:';
+      const code = request.method === 'GET' || request.method === 'HEAD' ? 301 : 308;
+      return Response.redirect(reqUrl.toString(), code);
+    }
+    if (reqUrl.pathname === `/${INDEXNOW_KEY}.txt`) {
+      return new Response(INDEXNOW_KEY, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    }
+    if (reqUrl.pathname.startsWith('/ingest/')) {
       return posthogProxy(request, ctx);
     }
     if (request.method !== 'POST') {

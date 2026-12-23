@@ -9,10 +9,12 @@ workers_dev = false
 # Same origin as the site: the site's nginx (on TRENT, behind tunnel Trent) never sees /api/contact.
 routes = [
   { pattern = "ouconstruct.com/api/contact", zone_name = "ouconstruct.com" },
-  { pattern = "www.ouconstruct.com/api/contact", zone_name = "ouconstruct.com" },
   # PostHog analytics proxy (see src/index.ts)
   { pattern = "ouconstruct.com/ingest/*", zone_name = "ouconstruct.com" },
-  { pattern = "www.ouconstruct.com/ingest/*", zone_name = "ouconstruct.com" },
+  # IndexNow key file (see src/index.ts)
+  { pattern = "ouconstruct.com/448286fc47d7c0240146241303e0b4a1.txt", zone_name = "ouconstruct.com" },
+  # www redirects to the apex (DNS: proxied AAAA www -> 100::, i.e. no origin; the Worker answers everything)
+  { pattern = "www.ouconstruct.com/*", zone_name = "ouconstruct.com" },
 ]
 
 [vars]
