@@ -110,6 +110,9 @@ export const Landing = () => {
                   <h1 className='text-white font-semibold text-5xl'>
                     Your local General Contractor.
                   </h1>
+                  <p className='mt-4 text-xl font-semibold text-blueGray-100'>
+                    Based in Tooele, Utah. Serving all of Utah and beyond.
+                  </p>
                   <p className='mt-4 text-lg text-blueGray-200'>
                     We build, design, create, and work with you to help your
                     dreams come true. While certainly there are some things that
