@@ -3,7 +3,7 @@
 name = "ouc-contact"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
-account_id = "ACCOUNT_ID"
+account_id = "c5f97e5c8579f88f2a2cc5079592d614"
 workers_dev = false
 
 # Same origin as the site: the site's nginx (on TRENT, behind tunnel Trent) never sees /api/contact.
