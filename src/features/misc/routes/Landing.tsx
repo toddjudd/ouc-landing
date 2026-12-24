@@ -52,13 +52,13 @@ export const Landing = () => {
     {
       title: 'Aerial Construction',
       paragraphs: [
-        'With a one-man boom truck lift of 42 vertical feet and 27 foot lateral reach, we can get to hard-to-reach places.',
+        'With a one-man boom truck lift of 42 vertical feet and a 27-foot lateral reach, we can get to hard-to-reach places.',
       ],
       icon: 'fa-globe ',
       bulletPoints: [
         {
           icon: 'fa-tower-broadcast',
-          text: 'Utility Pole',
+          text: 'Utility Poles',
         },
         {
           icon: 'fa-tree',
@@ -73,13 +73,13 @@ export const Landing = () => {
     {
       title: 'Underground Construction',
       paragraphs: [
-        'With an excavator, skidsteer, and plenty of shovels, we can dig, drill, or trench most any hole and move quite a bit of dirt.',
+        'With an excavator, skid steer, and plenty of shovels, we can dig, drill, or trench most any hole and move quite a bit of dirt.',
       ],
       icon: 'fa-globe ',
       bulletPoints: [
         {
           icon: 'fa-person-digging',
-          text: 'Trenching, leveling and other limited excavation.',
+          text: 'Trenching, leveling, and other limited excavation',
         },
         {
           icon: 'fa-bore-hole',
@@ -170,9 +170,9 @@ export const Landing = () => {
                       Family Owned <br /> & Operated
                     </h6>
                     <p className='mt-2 mb-4 text-blueGray-500'>
-                      We focus on building friendships that last, we believe
-                      that a level of trust and honesty is more important than a
-                      few extra dollars.
+                      We focus on building friendships that last. We believe
+                      that trust and honesty are more important than a few extra
+                      dollars.
                     </p>
                   </div>
                 </div>
@@ -188,7 +188,7 @@ export const Landing = () => {
                     <p className='mt-2 mb-4 text-blueGray-500'>
                       We firmly believe that if we do right by our customers,
                       they will spread the word about us. We enjoy our repeat
-                      customers, they have become our friends.
+                      customers; they have become our friends.
                     </p>
                   </div>
                 </div>
@@ -211,9 +211,9 @@ export const Landing = () => {
                 </p>
                 <p className='text-lg font-light leading-relaxed mt-0 mb-4 text-blueGray-600'>
                   With his 30+ years of experience in telecommunications,
-                  general construction, and other specialties Dave brings a
-                  unique and well rounded view to each project. Dave can see the
-                  bigger picture ensuring that his work is not only excellent,
+                  general construction, and other specialties, Dave brings a
+                  unique and well-rounded view to each project. Dave can see the
+                  bigger picture, ensuring that his work is not only excellent,
                   but fits within the space around it.
                 </p>
                 <Link
@@ -248,9 +248,9 @@ export const Landing = () => {
                       The Judd Family
                     </h4>
                     <p className='text-md font-light mt-2 text-white'>
-                      Dave is the father of 5 kids and 3 granddaughters. Dave
-                      loves spending time with his family and building lasting
-                      relations.
+                      Dave is the father of 5 kids and grandfather of 3
+                      granddaughters. He loves spending time with his family and
+                      building lasting relationships.
                     </p>
                   </blockquote>
                 </div>

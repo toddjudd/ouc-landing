@@ -20,7 +20,7 @@ type Status =
 
 const ContactSchema = Yup.object().shape({
   fullName: Yup.string()
-    .min(2, 'Name must be between 2 and 50 characters')
+    .min(2, 'Name must be at least 2 characters')
     .max(100, 'Name is too long')
     .required('Required'),
   email: Yup.string().email('Invalid email').max(254).required('Required'),
@@ -42,7 +42,8 @@ export const ContactForm = () => {
     if (!token) {
       setStatus({
         kind: 'error',
-        message: 'Please wait for the verification check below to finish.',
+        message:
+          'We are still running a quick spam check. Please try again in a few seconds.',
       });
       return;
     }
@@ -93,7 +94,7 @@ export const ContactForm = () => {
           <Form className='flex-auto p-5 lg:p-10'>
             <h4 className='text-2xl font-semibold'>Want to work with us?</h4>
             <p className='leading-relaxed mt-1 mb-4 text-blueGray-500'>
-              Complete this form and we will get back to you in 24 hours.
+              Complete this form and we will get back to you within 24 hours.
             </p>
             <div className='relative w-full mb-3 mt-8'>
               <label
@@ -158,7 +159,7 @@ export const ContactForm = () => {
                     ? ' outline outline-3 outline-red-600'
                     : '')
                 }
-                placeholder='(801) 555-5555'
+                placeholder='(435) 555-5555'
                 id='phoneNumber'
                 name='phoneNumber'
               />
@@ -240,7 +241,7 @@ export const ContactForm = () => {
                 }
                 disabled={isSubmitting}
                 type='submit'>
-                {isSubmitting ? 'Sending ...' : 'Send Message'}
+                {isSubmitting ? 'Sending...' : 'Send Message'}
               </button>
             </div>
           </Form>

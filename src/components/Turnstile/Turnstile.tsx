@@ -8,6 +8,7 @@ type TurnstileApi = {
       callback: (token: string) => void;
       'expired-callback': () => void;
       'error-callback': () => void;
+      appearance?: 'always' | 'execute' | 'interaction-only';
     }
   ) => string;
   reset: (widgetId: string) => void;
@@ -67,6 +68,8 @@ export const Turnstile = ({ siteKey, onToken, resetKey }: Props) => {
         if (cancelled || !ref.current) return;
         widgetId.current = api.render(ref.current, {
           sitekey: siteKey,
+          // Runs in the background; a checkbox appears only if Cloudflare is unsure about the visitor.
+          appearance: 'interaction-only',
           callback: (token) => onTokenRef.current(token),
           'expired-callback': () => onTokenRef.current(''),
           'error-callback': () => onTokenRef.current(''),
@@ -89,5 +92,5 @@ export const Turnstile = ({ siteKey, onToken, resetKey }: Props) => {
     }
   }, [resetKey]);
 
-  return <div ref={ref} className='flex justify-center mt-4' />;
+  return <div ref={ref} className='flex justify-center' />;
 };
