@@ -4,7 +4,7 @@ The "Want to work with us?" form on ouconstruct.com posts to `https://ouconstruc
 Worker (this folder) answers that path before the request reaches the site on TRENT. The Worker:
 
 1. checks the Cloudflare Turnstile token (the spam check under the form) and a hidden honeypot field;
-2. emails the message to `CONTACT_TO` from `website@contact.ouconstruct.com` through Cloudflare Email Sending
+2. emails the message to every address in `CONTACT_TO` (comma-separated) from `website@contact.ouconstruct.com` through Cloudflare Email Sending
    (`send_email` binding), with the visitor in Reply-To, so Reply answers them;
 3. returns `{ "ok": true }` or `{ "error": "..." }`; the form shows either result and keeps the text on failure.
 
@@ -24,7 +24,7 @@ PostHog's recommended reverse proxy: ad blockers block posthog.com but not the s
 
 ```sh
 npm ci
-CLOUDFLARE_API_TOKEN=... ./setup.sh office@ouconstruct.com   # re-runnable; prints the Turnstile site key
+CLOUDFLARE_API_TOKEN=... ./setup.sh dave@ouconstruct.com,office@ouconstruct.com   # re-runnable; prints the Turnstile site key
 ```
 
 `setup.sh` lists the token permissions. Code-only changes later: `CLOUDFLARE_API_TOKEN=... npm run deploy`.

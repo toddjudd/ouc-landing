@@ -18,16 +18,17 @@ routes = [
 ]
 
 [vars]
-CONTACT_TO = "office@ouconstruct.com"
+# Comma-separated recipients; each must also be in allowed_destination_addresses below.
+CONTACT_TO = "dave@ouconstruct.com,office@ouconstruct.com"
 CONTACT_FROM = "website@contact.ouconstruct.com"
 ALLOWED_HOSTS = "ouconstruct.com,www.ouconstruct.com,localhost"
 
 # Cloudflare Email Sending, from the onboarded subdomain contact.ouconstruct.com (its records live under
 # cf-bounce.contact.ouconstruct.com; the apex Microsoft 365 MX/SPF are untouched). On the Workers Free plan it
-# may only send to verified destination addresses, and this binding is locked to the one recipient.
+# may only send to verified destination addresses, and this binding is locked to the recipients listed.
 [[send_email]]
 name = "EMAIL"
-destination_address = "office@ouconstruct.com"
+allowed_destination_addresses = ["dave@ouconstruct.com", "office@ouconstruct.com"]
 
 [observability]
 enabled = true

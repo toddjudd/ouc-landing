@@ -195,7 +195,7 @@ export default {
     try {
       await env.EMAIL.send({
         from: { email: env.CONTACT_FROM, name: 'ouconstruct.com contact form' },
-        to: env.CONTACT_TO,
+        to: env.CONTACT_TO.split(',').map((a) => a.trim()).filter(Boolean),
         replyTo: { email, name: fullName },
         subject: `Website contact: ${fullName}`,
         text,

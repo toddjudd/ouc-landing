@@ -21,7 +21,8 @@ cd "$(dirname "$0")"
 ZONE_NAME=ouconstruct.com
 SUBDOMAIN=contact.ouconstruct.com
 WIDGET_NAME="ouconstruct.com contact form"
-RECIPIENT=${1:-$(sed -n 's/^CONTACT_TO = "\(.*\)"/\1/p' wrangler.toml)}
+# Comma-separated, e.g. dave@ouconstruct.com,office@ouconstruct.com
+RECIPIENTS=${1:-$(sed -n 's/^CONTACT_TO = "\(.*\)"/\1/p' wrangler.toml)}
 API=https://api.cloudflare.com/client/v4
 
 cf() { # cf METHOD PATH [JSON]
@@ -54,17 +55,19 @@ cf POST "/zones/$ZONE_ID/email/sending/subdomains/$SUB_ID/dns" >/dev/null || tru
 cf GET "/zones/$ZONE_ID/email/sending/subdomains/$SUB_ID/dns" |
   jq_py "[print(' ', r.get('type'), r.get('name'), (r.get('content') or '')[:60]) for r in (d['result'] if isinstance(d['result'], list) else d['result'].get('records', []))]"
 
-echo "== 2. Destination address $RECIPIENT"
-VERIFIED=$(cf GET "/accounts/$ACCOUNT_ID/email/routing/addresses?per_page=50" |
-  jq_py "a=[x for x in d['result'] if x['email'].lower()=='$RECIPIENT'.lower()]; print('none' if not a else (a[0].get('verified') or 'pending'))")
-if [ "$VERIFIED" = none ]; then
-  cf POST "/accounts/$ACCOUNT_ID/email/routing/addresses" "{\"email\":\"$RECIPIENT\"}" >/dev/null
-  echo "added: $RECIPIENT will get a Cloudflare email; click its link once"
-elif [ "$VERIFIED" = pending ]; then
-  echo "waiting for $RECIPIENT to click Cloudflare's verification link"
-else
-  echo "verified $VERIFIED"
-fi
+echo "== 2. Destination addresses $RECIPIENTS"
+for RECIPIENT in ${RECIPIENTS//,/ }; do
+  VERIFIED=$(cf GET "/accounts/$ACCOUNT_ID/email/routing/addresses?per_page=50" |
+    jq_py "a=[x for x in d['result'] if x['email'].lower()=='$RECIPIENT'.lower()]; print('none' if not a else (a[0].get('verified') or 'pending'))")
+  if [ "$VERIFIED" = none ]; then
+    cf POST "/accounts/$ACCOUNT_ID/email/routing/addresses" "{\"email\":\"$RECIPIENT\"}" >/dev/null
+    echo "added $RECIPIENT (an address outside this account's zones gets a Cloudflare email; click its link once)"
+  elif [ "$VERIFIED" = pending ]; then
+    echo "waiting for $RECIPIENT to click Cloudflare's verification link"
+  else
+    echo "$RECIPIENT verified $VERIFIED"
+  fi
+done
 
 echo "== 3. Turnstile widget"
 WIDGET=$(cf GET "/accounts/$ACCOUNT_ID/challenges/widgets?per_page=50" |
@@ -80,7 +83,8 @@ echo "site key: $WIDGET"
 
 echo "== 4. Worker"
 sed -i "s/^account_id = .*/account_id = \"$ACCOUNT_ID\"/" wrangler.toml
-sed -i "s/^CONTACT_TO = .*/CONTACT_TO = \"$RECIPIENT\"/; s/^destination_address = .*/destination_address = \"$RECIPIENT\"/" wrangler.toml
+ALLOWED=$(python -c 'import sys; print(", ".join("\"%s\"" % a for a in sys.argv[1].split(",")))' "$RECIPIENTS")
+sed -i "s/^CONTACT_TO = .*/CONTACT_TO = \"$RECIPIENTS\"/; s/^allowed_destination_addresses = .*/allowed_destination_addresses = [$ALLOWED]/" wrangler.toml
 export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID=$ACCOUNT_ID
 npx wrangler deploy
 printf '%s' "$SECRET" | npx wrangler secret put TURNSTILE_SECRET
